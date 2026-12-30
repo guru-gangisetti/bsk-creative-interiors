@@ -337,7 +337,14 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => showToast('Could not copy address'));
   });
 
-  // Consultation Form (Netlify Forms AJAX + validation)
+// Supabase Client Setup
+  const SUPABASE_URL = 'https://zgkqexzaplzdyuilmhoj.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_M_0gphmqtXHzfMCvPQplrg_G9x74TC7';
+  const supabaseClient = window.supabase
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
+  // Consultation Form (Saves to Supabase + Netlify Forms backup)
   const form = document.getElementById('consultationForm');
   const formStatus = document.getElementById('formStatus');
   form.addEventListener('submit', async (e) => {
@@ -345,6 +352,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = form.name.value.trim();
     const email = form.email.value.trim();
     const phone = form.phone.value.trim();
+    const projectType = form.projectType.value;
+    const details = form.details.value.trim();
 
     if (!name || !email || !phone || !email.includes('@')) {
       formStatus.textContent = 'Please enter your name, a valid email, and phone number.';
@@ -352,20 +361,42 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+
     try {
+      // 1. Save to Supabase 'leads' table
+      if (supabaseClient) {
+        const { error: dbError } = await supabaseClient.from('leads').insert({
+          name,
+          email,
+          phone,
+          project_type: projectType,
+          details,
+          status: 'New'
+        });
+        if (dbError) throw dbError;
+      }
+
+      // 2. Also send to Netlify Forms as backup (optional)
       const formData = new FormData(form);
-      await fetch('/', {
+      fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(formData).toString()
-      });
+      }).catch(() => {});
+
       formStatus.textContent = `Thank you, ${name}. Your consultation request has been received. Our studio will contact you shortly.`;
       formStatus.className = 'form-status success';
       showToast('Consultation request submitted');
       form.reset();
-    } catch {
-      formStatus.textContent = 'Saved locally. To receive live emails, test from your deployed Netlify URL.';
-      formStatus.className = 'form-status success';
+    } catch (err) {
+      formStatus.textContent = `Could not save your request: ${err.message}`;
+      formStatus.className = 'form-status error';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Request Consultation';
     }
   });
 
