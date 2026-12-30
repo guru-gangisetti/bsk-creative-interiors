@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSK Creative Interiors — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- Login View -->
+  <section id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">BSK</div>
+      <h1>Studio Admin Portal</h1>
+      <p class="muted">Sign in to manage portfolio projects and consultation leads.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="bskcreativeinteriors@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary full">Sign In</button>
+        <p id="loginError" class="status-msg error"></p>
+      </form>
+      <a href="index.html" class="back-link">&larr; Back to Live Website</a>
+    </div>
+  </section>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="dashboard hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-logo">BSK</span>
+        <div>
+          <h2>Creative Interiors Admin</h2>
+          <span class="topbar-sub">Supabase Live Management</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html" target="_blank" class="btn btn-outline">View Site</a>
+        <button id="logoutBtn" class="btn btn-dark">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Published Projects</span>
+          <strong id="statProjects">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Leads</span>
+          <strong id="statLeads">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">New Inquiries</span>
+          <strong id="statNewLeads">0</strong>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="leadsTab">Consultation Leads</button>
+        <button class="tab-btn" data-tab="projectsTab">Portfolio Projects</button>
+      </div>
+
+      <!-- Leads Tab -->
+      <section id="leadsTab" class="tab-panel active">
+        <div class="panel-header">
+          <h3>Incoming Consultation Requests</h3>
+          <button id="refreshLeadsBtn" class="btn btn-outline btn-sm">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Contact</th>
+                <th>Project Type</th>
+                <th>Details</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody">
+              <tr><td colspan="6" class="empty-cell">Loading leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Projects Tab -->
+      <section id="projectsTab" class="tab-panel">
+        <div class="projects-layout">
+          <!-- Add Project Form -->
+          <div class="card">
+            <h3>Add New Portfolio Project</h3>
+            <form id="projectForm">
+              <div class="field">
+                <label for="projTitle">Project Title *</label>
+                <input type="text" id="projTitle" placeholder="e.g., The Travertine Villa" required />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="projCategory">Category *</label>
+                  <select id="projCategory" required>
+                    <option value="living">Living</option>
+                    <option value="kitchen">Kitchen</option>
+                    <option value="bedroom">Bedroom</option>
+                    <option value="commercial">Commercial</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="projLocation">Location *</label>
+                  <input type="text" id="projLocation" placeholder="Manikonda, Hyderabad" required />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="projArea">Area</label>
+                  <input type="text" id="projArea" placeholder="2,400 sq. ft." />
+                </div>
+                <div class="field">
+                  <label for="projTimeline">Timeline</label>
+                  <input type="text" id="projTimeline" placeholder="12 Weeks" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="projMaterials">Materials (comma separated)</label>
+                <input type="text" id="projMaterials" placeholder="Fluted Walnut, Quartz, Brushed Brass" />
+              </div>
+              <div class="field">
+                <label for="projDesc">Description</label>
+                <textarea id="projDesc" rows="3" placeholder="Brief case study overview..."></textarea>
+              </div>
+              <div class="field">
+                <label for="projQuote">Client Quote</label>
+                <input type="text" id="projQuote" placeholder="“Absolutely loved the lighting and finish.”" />
+              </div>
+              <div class="field">
+                <label for="projImage">Upload Photo (WebP/JPG/PNG) *</label>
+                <input type="file" id="projImage" accept="image/*" required />
+              </div>
+              <button type="submit" class="btn btn-primary full" id="uploadBtn">Upload & Publish Project</button>
+              <p id="projStatus" class="status-msg"></p>
+            </form>
+          </div>
+
+          <!-- Existing Projects List -->
+          <div class="card">
+            <div class="panel-header">
+              <h3>Published Projects</h3>
+              <button id="refreshProjectsBtn" class="btn btn-outline btn-sm">Refresh</button>
+            </div>
+            <div id="projectsList" class="projects-list">
+              <p class="muted">Loading projects...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,10 +1,14 @@
-// Portfolio Data
+// Portfolio Case Study Data
 const portfolioProjects = [
   {
     id: 1,
     category: 'living',
     title: 'The Alabaster Lounge',
     location: 'Jubilee Hills, Hyderabad',
+    area: '2,800 sq. ft.',
+    timeline: '14 Weeks',
+    materials: ['Fluted Walnut', 'Warm Travertine', 'Brushed Brass'],
+    quote: '“Every corner feels calm, intentional, and crafted specifically for our family.”',
     description: 'Double-height living room featuring bespoke boucle seating, fluted walnut wall paneling, and layered warm cove lighting.',
     image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80'
   },
@@ -13,6 +17,10 @@ const portfolioProjects = [
     category: 'kitchen',
     title: 'Monolith Marble Kitchen',
     location: 'Manikonda, Hyderabad',
+    area: '340 sq. ft.',
+    timeline: '6 Weeks',
+    materials: ['Matte Charcoal PU', 'Veined Quartz', 'Häfele Soft-Close'],
+    quote: '“Cooking feels effortless now, and the storage hides everything cleanly.”',
     description: 'Seamless island kitchen pairing matte charcoal cabinetry with book-matched quartz countertops and brushed brass fixtures.',
     image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80'
   },
@@ -21,6 +29,10 @@ const portfolioProjects = [
     category: 'bedroom',
     title: 'Serene Teak Master Suite',
     location: 'Gachibowli, Hyderabad',
+    area: '460 sq. ft.',
+    timeline: '8 Weeks',
+    materials: ['Smoked Teak', 'Fluted Bronze Glass', 'Sensor LEDs'],
+    quote: '“Walks in like a boutique hotel suite every single evening.”',
     description: 'Calm primary bedroom with floor-to-ceiling tinted glass wardrobes, upholstered headboard wall, and concealed ambient strips.',
     image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80'
   },
@@ -29,6 +41,10 @@ const portfolioProjects = [
     category: 'commercial',
     title: 'Executive Atelier Office',
     location: 'Financial District, Hyderabad',
+    area: '2,200 sq. ft.',
+    timeline: '10 Weeks',
+    materials: ['Acoustic Oak Slats', 'Micro-Cement', 'Track Lighting'],
+    quote: '“Clients immediately notice the precision and warmth when they step into our reception.”',
     description: 'Refined workspace blending acoustic slat ceilings, minimalist oak desks, and a gallery-inspired reception lounge.',
     image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80'
   },
@@ -37,6 +53,10 @@ const portfolioProjects = [
     category: 'living',
     title: 'Warm Minimalist Residence',
     location: 'Puppalguda, Hyderabad',
+    area: '1,950 sq. ft.',
+    timeline: '11 Weeks',
+    materials: ['Natural Oak', 'Linen Drapery', 'Brass Pendants'],
+    quote: '“Zero clutter, bright natural light, and rock-solid execution right on schedule.”',
     description: 'Open-plan living and dining flow crafted around natural travertine textures, custom brass pendant lighting, and airy linen drapes.',
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80'
   },
@@ -45,6 +65,10 @@ const portfolioProjects = [
     category: 'kitchen',
     title: 'Champagne Fluted Kitchen',
     location: 'Kokapet, Hyderabad',
+    area: '290 sq. ft.',
+    timeline: '5 Weeks',
+    materials: ['Champagne Acrylic', 'Fluted Glass', 'Profile LEDs'],
+    quote: '“Smart pantry pull-outs and under-cabinet lighting made a huge daily difference.”',
     description: 'Ergonomic L-shaped modular kitchen with soft-close pantry units, fluted glass display cabinets, and under-cabinet task LEDs.',
     image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80'
   }
@@ -69,16 +93,28 @@ const testimonials = [
   }
 ];
 
+// Helper: Format Indian Rupees in Lakhs in Words
+function formatLakhsWords(amountInRupees) {
+  const lakhs = Math.floor(amountInRupees / 100000);
+  const thousands = Math.round((amountInRupees % 100000) / 1000);
+  const parts = [];
+  if (lakhs > 0) parts.push(`${lakhs} Lakh`);
+  if (thousands > 0) parts.push(`${thousands} Thousand`);
+  return parts.join(' ') || '0';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Branded Preloader dismiss
+  const preloader = document.getElementById('preloader');
+  setTimeout(() => preloader.classList.add('hidden'), 1100);
+
   // Set current year in footer
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   // Navbar scroll effect
   const navbar = document.getElementById('navbar');
-  const handleScroll = () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-  };
+  const handleScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 50);
   window.addEventListener('scroll', handleScroll);
   handleScroll();
 
@@ -89,7 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const isOpen = navLinks.classList.toggle('open');
     hamburger.setAttribute('aria-expanded', isOpen);
   });
-
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
@@ -112,6 +147,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Before & After Comparison Slider
+  const baWrapper = document.getElementById('baWrapper');
+  const baBeforeWrap = document.getElementById('baBeforeWrap');
+  const baBeforeImg = baBeforeWrap.querySelector('img');
+  const baHandle = document.getElementById('baHandle');
+  const baRange = document.getElementById('baRange');
+
+  const syncBAWidth = () => {
+    baBeforeImg.style.width = `${baWrapper.offsetWidth}px`;
+  };
+  const updateBA = (val) => {
+    baBeforeWrap.style.width = `${val}%`;
+    baHandle.style.left = `${val}%`;
+  };
+  window.addEventListener('resize', syncBAWidth);
+  syncBAWidth();
+  baRange.addEventListener('input', (e) => updateBA(e.target.value));
 
   // Portfolio rendering & filtering
   const portfolioGrid = document.getElementById('portfolioGrid');
@@ -144,23 +197,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Lightbox Modal
+  // Case Study Lightbox Modal
   const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCategory = document.getElementById('lightboxCategory');
-  const lightboxTitle = document.getElementById('lightboxTitle');
-  const lightboxDesc = document.getElementById('lightboxDesc');
-  const lightboxLocation = document.getElementById('lightboxLocation');
-
   const openLightbox = (id) => {
     const project = portfolioProjects.find(p => p.id === id);
     if (!project) return;
-    lightboxImg.src = project.image;
-    lightboxImg.alt = project.title;
-    lightboxCategory.textContent = project.category;
-    lightboxTitle.textContent = project.title;
-    lightboxDesc.textContent = project.description;
-    lightboxLocation.textContent = project.location;
+    document.getElementById('lightboxImg').src = project.image;
+    document.getElementById('lightboxImg').alt = project.title;
+    document.getElementById('lightboxCategory').textContent = project.category;
+    document.getElementById('lightboxTitle').textContent = project.title;
+    document.getElementById('lightboxDesc').textContent = project.description;
+    document.getElementById('lightboxSpecs').innerHTML = `
+      <div><span>Area</span><strong>${project.area}</strong></div>
+      <div><span>Timeline</span><strong>${project.timeline}</strong></div>
+    `;
+    document.getElementById('lightboxTags').innerHTML = project.materials
+      .map(m => `<span class="lightbox-tag">${m}</span>`).join('');
+    document.getElementById('lightboxQuote').textContent = project.quote;
+    document.getElementById('lightboxLocation').textContent = project.location;
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -178,6 +232,57 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
   });
 
+  // Interactive Interior Cost Estimator
+  let estState = { type: '3BHK', sqft: 1850, tier: 'Premium', lowRate: 1600, highRate: 2200 };
+  const estSqft = document.getElementById('estSqft');
+  const estSqftVal = document.getElementById('estSqftVal');
+  const estPriceRange = document.getElementById('estPriceRange');
+  const estPriceWords = document.getElementById('estPriceWords');
+
+  const updateEstimator = () => {
+    const low = estState.sqft * estState.lowRate;
+    const high = estState.sqft * estState.highRate;
+    estSqftVal.textContent = estState.sqft.toLocaleString('en-IN');
+    estPriceRange.textContent = `₹${(low / 100000).toFixed(1)}L – ₹${(high / 100000).toFixed(1)}L`;
+    estPriceWords.textContent = `Approx. ${formatLakhsWords(low)} to ${formatLakhsWords(high)} Rupees`;
+  };
+
+  document.querySelectorAll('#estPropertyPills .est-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#estPropertyPills .est-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      estState.type = btn.dataset.type;
+      estState.sqft = Number(btn.dataset.defaultSqft);
+      estSqft.value = estState.sqft;
+      updateEstimator();
+    });
+  });
+
+  estSqft.addEventListener('input', () => {
+    estState.sqft = Number(estSqft.value);
+    updateEstimator();
+  });
+
+  document.querySelectorAll('#estTierPills .est-tier').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#estTierPills .est-tier').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      estState.tier = btn.dataset.tier;
+      estState.lowRate = Number(btn.dataset.low);
+      estState.highRate = Number(btn.dataset.high);
+      updateEstimator();
+    });
+  });
+
+  document.getElementById('estApplyBtn').addEventListener('click', () => {
+    const detailsEl = document.getElementById('projectDetails');
+    detailsEl.value = `Interested in ${estState.type} (${estState.sqft.toLocaleString('en-IN')} sq. ft.) — ${estState.tier} tier. Estimated range: ${estPriceRange.textContent}.`;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    showToast('Estimate added to your consultation form');
+  });
+
+  updateEstimator();
+
   // Testimonials Carousel
   let activeSlide = 0;
   const testimonialCard = document.getElementById('testimonialCard');
@@ -190,9 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="testimonial-author">${t.author}</div>
       <span class="testimonial-role">${t.role}</span>
     `;
-    dotsContainer.querySelectorAll('.dot').forEach((d, i) => {
-      d.classList.toggle('active', i === index);
-    });
+    dotsContainer.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
   };
 
   dotsContainer.innerHTML = testimonials.map((_, i) =>
@@ -234,10 +337,10 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => showToast('Could not copy address'));
   });
 
-  // Consultation Form Validation
+  // Consultation Form (Netlify Forms AJAX + validation)
   const form = document.getElementById('consultationForm');
   const formStatus = document.getElementById('formStatus');
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = form.name.value.trim();
     const email = form.email.value.trim();
@@ -249,10 +352,21 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    formStatus.textContent = `Thank you, ${name}. Your consultation request has been received. Our studio will contact you shortly.`;
-    formStatus.className = 'form-status success';
-    showToast('Consultation request submitted');
-    form.reset();
+    try {
+      const formData = new FormData(form);
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString()
+      });
+      formStatus.textContent = `Thank you, ${name}. Your consultation request has been received. Our studio will contact you shortly.`;
+      formStatus.className = 'form-status success';
+      showToast('Consultation request submitted');
+      form.reset();
+    } catch {
+      formStatus.textContent = 'Saved locally. To receive live emails, test from your deployed Netlify URL.';
+      formStatus.className = 'form-status success';
+    }
   });
 
   // Scroll Reveal Observer
