@@ -411,4 +411,110 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12 });
 
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // 6-Stage Interactive Design Process
+  const processStages = [
+    {
+      badge: 'Stage 01 of 06',
+      duration: 'Week 1',
+      title: 'Discovery & Site Study',
+      desc: 'We visit your site to take laser-accurate measurements, understand how your family or team uses every room, map lighting conditions, and align on aesthetics and budget.',
+      deliverables: ['Laser Site Measurements', 'Lifestyle & Brief Doc', 'Initial Moodboard', 'Budget Alignment'],
+      note: 'Foundation laid for a zero-surprise turnkey build.'
+    },
+    {
+      badge: 'Stage 02 of 06',
+      duration: 'Weeks 2 – 3',
+      title: 'Space Planning & 3D Renders',
+      desc: 'Our designers draft ergonomic 2D furniture layouts followed by photorealistic 3D views of every room so you can visualize textures, lighting, and proportions before work begins.',
+      deliverables: ['2D Furniture Layouts', 'Photorealistic 3D Views', 'Electrical & Ceiling Plans', 'Design Revisions'],
+      note: 'See your finished space clearly before fabrication starts.'
+    },
+    {
+      badge: 'Stage 03 of 06',
+      duration: 'Week 4',
+      title: 'Material Curation & Sign-Off',
+      desc: 'Walk through our tactile library of veneers, fluted glass, veined quartz, PVD brass profiles, and branded hardware to lock in every finish with a transparent itemized BOQ.',
+      deliverables: ['Material Sample Board', 'Hardware Specification', 'Itemized BOQ Quote', 'Final Sign-Off'],
+      note: 'Every shade, handle, and profile documented cleanly.'
+    },
+    {
+      badge: 'Stage 04 of 06',
+      duration: 'Weeks 5 – 8',
+      title: 'Factory Production & Prep',
+      desc: 'Custom modular kitchens, wardrobes, and millwork are precision-cut and edge-banded at factory scale while on-site civil, electrical, and false-ceiling preparations progress in parallel.',
+      deliverables: ['CNC Modular Fabrication', 'Edge-Banding & PU Finish', 'Site Civil & MEP Works', 'Quality Checkpoints'],
+      note: 'Parallel execution keeps timelines tight and predictable.'
+    },
+    {
+      badge: 'Stage 05 of 06',
+      duration: 'Weeks 9 – 11',
+      title: 'Installation & Craft Execution',
+      desc: 'Our dedicated supervisors oversee installation of carpentry, stone countertops, architectural lighting, painting, and custom brass detailing with strict millimeter tolerances.',
+      deliverables: ['Supervised Installation', 'Lighting Choreography', 'Hardware Tuning', 'Weekly Photo Updates'],
+      note: 'Daily quality audits from ceiling cove to plinth level.'
+    },
+    {
+      badge: 'Stage 06 of 06',
+      duration: 'Week 12',
+      title: 'Styling, Audit & Handover',
+      desc: 'We complete a thorough snag-list inspection, soft-furnishing styling, and deep professional cleaning before handing over the keys to your move-in-ready sanctuary.',
+      deliverables: ['Multi-Point Snag Audit', 'Deep Cleaning', 'Warranty Documentation', 'White-Glove Handover'],
+      note: 'Welcome home to a space crafted to inspire every day.'
+    }
+  ];
+
+  const nodes = document.querySelectorAll('.tracker-node');
+  const progressFill = document.getElementById('processProgressFill');
+  const ringFill = document.getElementById('stageRingFill');
+  const prevStageBtn = document.getElementById('prevStageBtn');
+  const nextStageBtn = document.getElementById('nextStageBtn');
+  let activeStage = 0;
+
+  const renderStage = (index) => {
+    activeStage = index;
+    const stage = processStages[index];
+    const percent = Math.round(((index + 1) / processStages.length) * 100);
+    const barPercent = (index / (processStages.length - 1)) * 100;
+    const circumference = 326.72;
+
+    nodes.forEach((node, i) => {
+      node.classList.toggle('active', i === index);
+      node.classList.toggle('completed', i < index);
+      node.setAttribute('aria-selected', i === index ? 'true' : 'false');
+    });
+
+    if (progressFill) progressFill.style.width = `${barPercent}%`;
+    if (ringFill) ringFill.style.strokeDashoffset = `${circumference - (percent / 100) * circumference}`;
+
+    document.getElementById('stageNumBadge').textContent = stage.badge;
+    document.getElementById('stageDuration').textContent = stage.duration;
+    document.getElementById('stageTitle').textContent = stage.title;
+    document.getElementById('stageDesc').textContent = stage.desc;
+    document.getElementById('stageNote').textContent = stage.note;
+    document.getElementById('stagePercent').textContent = `${percent}%`;
+    document.getElementById('stageDeliverables').innerHTML = stage.deliverables
+      .map(item => `<span class="deliverable-chip">${item}</span>`).join('');
+
+    if (prevStageBtn) prevStageBtn.disabled = index === 0;
+    if (nextStageBtn) nextStageBtn.disabled = index === processStages.length - 1;
+  };
+
+  nodes.forEach((node, i) => {
+    node.addEventListener('click', () => renderStage(i));
+  });
+
+  if (prevStageBtn) {
+    prevStageBtn.addEventListener('click', () => {
+      if (activeStage > 0) renderStage(activeStage - 1);
+    });
+  }
+
+  if (nextStageBtn) {
+    nextStageBtn.addEventListener('click', () => {
+      if (activeStage < processStages.length - 1) renderStage(activeStage + 1);
+    });
+  }
+
+  if (nodes.length) renderStage(0);
 });

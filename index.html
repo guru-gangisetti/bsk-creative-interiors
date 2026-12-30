@@ -386,34 +386,86 @@
   </section>
 
 
-  <!-- Design Process -->
+<!-- Design Process (6-Step Interactive Timeline) -->
   <section class="section process" id="process">
     <div class="container">
       <div class="section-header light reveal">
         <p class="eyebrow">How We Work</p>
-        <h2 class="section-title">A Transparent 4-Stage Journey</h2>
+        <h2 class="section-title">A Refined 6-Stage Journey</h2>
+        <p class="section-desc light-desc">
+          Select any milestone below to inspect the deliverables, studio involvement, and typical timeline from bare shell to handover.
+        </p>
       </div>
 
-      <div class="process-grid">
-        <div class="process-step reveal">
-          <span class="step-num">01</span>
-          <h3>Discovery & Brief</h3>
-          <p>On-site measurement, lifestyle mapping, aesthetic moodboards, and realistic budget alignment.</p>
+      <!-- Progress Track -->
+      <div class="process-tracker reveal">
+        <div class="tracker-bar" aria-hidden="true">
+          <div class="tracker-fill" id="processProgressFill"></div>
         </div>
-        <div class="process-step reveal">
-          <span class="step-num">02</span>
-          <h3>Concept & 3D Design</h3>
-          <p>Detailed space planning, photorealistic 3D views, lighting layouts, and material selection at our studio.</p>
+
+        <div class="tracker-nodes" role="tablist" aria-label="6-stage interior design process">
+          <button type="button" class="tracker-node active" data-step="0" role="tab" aria-selected="true">
+            <span class="node-circle">01</span>
+            <span class="node-label">Discovery</span>
+          </button>
+          <button type="button" class="tracker-node" data-step="1" role="tab" aria-selected="false">
+            <span class="node-circle">02</span>
+            <span class="node-label">Concept & 3D</span>
+          </button>
+          <button type="button" class="tracker-node" data-step="2" role="tab" aria-selected="false">
+            <span class="node-circle">03</span>
+            <span class="node-label">Materials</span>
+          </button>
+          <button type="button" class="tracker-node" data-step="3" role="tab" aria-selected="false">
+            <span class="node-circle">04</span>
+            <span class="node-label">Production</span>
+          </button>
+          <button type="button" class="tracker-node" data-step="4" role="tab" aria-selected="false">
+            <span class="node-circle">05</span>
+            <span class="node-label">Execution</span>
+          </button>
+          <button type="button" class="tracker-node" data-step="5" role="tab" aria-selected="false">
+            <span class="node-circle">06</span>
+            <span class="node-label">Handover</span>
+          </button>
         </div>
-        <div class="process-step reveal">
-          <span class="step-num">03</span>
-          <h3>Precision Execution</h3>
-          <p>Factory-grade production, supervised civil and carpentry works, and milestone quality inspections.</p>
+      </div>
+
+      <!-- Active Stage Spotlight Panel -->
+      <div class="process-stage-card reveal" id="processStageCard" aria-live="polite">
+        <div class="stage-main">
+          <div class="stage-meta">
+            <span class="stage-badge" id="stageNumBadge">Stage 01 of 06</span>
+            <span class="stage-duration" id="stageDuration">Week 1</span>
+          </div>
+          <h3 id="stageTitle">Discovery & Site Study</h3>
+          <p id="stageDesc">
+            We visit your site to take laser-accurate measurements, understand how your family or team uses every room, map lighting conditions, and align on aesthetics and budget.
+          </p>
+          <div class="stage-deliverables" id="stageDeliverables">
+            <span class="deliverable-chip">Laser Site Measurements</span>
+            <span class="deliverable-chip">Lifestyle & Brief Doc</span>
+            <span class="deliverable-chip">Initial Moodboard</span>
+            <span class="deliverable-chip">Budget Alignment</span>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="stage-nav-btn" id="prevStageBtn">&larr; Previous Stage</button>
+            <button type="button" class="stage-nav-btn primary" id="nextStageBtn">Next Stage &rarr;</button>
+          </div>
         </div>
-        <div class="process-step reveal">
-          <span class="step-num">04</span>
-          <h3>Styling & Handover</h3>
-          <p>Final hardware tuning, styling touches, deep cleaning, and a ready-to-move-in key handover.</p>
+
+        <div class="stage-visual">
+          <div class="stage-progress-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fill" id="stageRingFill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ring-center">
+              <strong id="stagePercent">17%</strong>
+              <span>Journey</span>
+            </div>
+          </div>
+          <p class="stage-note" id="stageNote">Foundation laid for a zero-surprise turnkey build.</p>
         </div>
       </div>
     </div>
