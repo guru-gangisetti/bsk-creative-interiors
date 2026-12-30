@@ -471,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextStageBtn = document.getElementById('nextStageBtn');
   let activeStage = 0;
 
-  const renderStage = (index) => {
+const renderStage = (index) => {
     activeStage = index;
     const stage = processStages[index];
     const percent = Math.round(((index + 1) / processStages.length) * 100);
@@ -486,6 +486,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (progressFill) progressFill.style.width = `${barPercent}%`;
     if (ringFill) ringFill.style.strokeDashoffset = `${circumference - (percent / 100) * circumference}`;
+
+    const ringEl = document.querySelector('.stage-progress-ring');
+    if (ringEl) ringEl.style.setProperty('--pct', `${percent}%`);
 
     document.getElementById('stageNumBadge').textContent = stage.badge;
     document.getElementById('stageDuration').textContent = stage.duration;

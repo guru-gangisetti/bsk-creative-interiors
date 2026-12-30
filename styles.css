@@ -1119,16 +1119,19 @@ a {
 }
 
 .stage-progress-ring {
+  --pct: 17%;
   position: relative;
   width: 156px;
   height: 156px;
   margin: 0 auto 1rem;
   border-radius: 50%;
-  background: conic-gradient(var(--gold) 0% 17%, #ece8df 17% 100%);
+  background: conic-gradient(
+    var(--gold) 0% var(--pct),
+    #ece8df var(--pct) 100%
+  );
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: background 0.45s ease;
 }
 
 .stage-progress-ring::before {
