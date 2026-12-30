@@ -883,12 +883,26 @@ a {
   margin-bottom: 1.4rem;
 }
 
-/* Process — 6-Stage Interactive Timeline */
+/* Process — 6-Stage Interactive Timeline (Bright Luxury Edition) */
 .process {
-  background: radial-gradient(circle at 80% 20%, rgba(201, 162, 39, 0.12), transparent 45%), var(--obsidian);
-  color: #fff;
+  background: linear-gradient(180deg, #faf8f4 0%, #f3efe7 100%);
+  color: var(--text-dark);
   position: relative;
   overflow: hidden;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.process .eyebrow {
+  color: #a68317;
+}
+
+.process .section-header.light .section-title {
+  color: var(--obsidian);
+}
+
+.process .light-desc {
+  color: var(--text-muted);
 }
 
 .process-tracker {
@@ -904,15 +918,15 @@ a {
   left: 5%;
   right: 5%;
   height: 3px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(17, 17, 17, 0.1);
   z-index: 1;
 }
 
 .tracker-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--gold), var(--gold-light));
-  box-shadow: 0 0 14px rgba(224, 193, 90, 0.65);
+  background: linear-gradient(90deg, #b8911f, #d9b54a);
+  box-shadow: 0 0 10px rgba(201, 162, 39, 0.35);
   transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -927,7 +941,7 @@ a {
 .tracker-node {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.58);
+  color: #77746d;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -940,14 +954,16 @@ a {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #181816;
-  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: #ffffff;
+  border: 2px solid rgba(17, 17, 17, 0.18);
+  color: var(--obsidian);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
   font-size: 1.2rem;
   font-weight: 600;
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.05);
   transition: var(--transition);
 }
 
@@ -961,23 +977,23 @@ a {
 
 .tracker-node.completed .node-circle {
   border-color: var(--gold);
-  color: var(--gold-light);
-  background: rgba(201, 162, 39, 0.14);
+  color: #8f6e10;
+  background: #fdf9ec;
 }
 
 .tracker-node.active {
-  color: #fff;
+  color: var(--obsidian);
 }
 
 .tracker-node.active .node-circle {
-  background: var(--gold);
-  border-color: var(--gold-light);
-  color: var(--obsidian);
+  background: var(--obsidian);
+  border-color: var(--gold);
+  color: var(--gold-light);
   transform: scale(1.1);
-  box-shadow: 0 0 0 6px rgba(201, 162, 39, 0.2);
+  box-shadow: 0 0 0 6px rgba(201, 162, 39, 0.18);
 }
 
-/* Active Stage Card */
+/* Active Stage Card — Crisp White Editorial Panel */
 .process-stage-card {
   max-width: 1040px;
   margin: 0 auto;
@@ -986,9 +1002,10 @@ a {
   gap: 2.5rem;
   align-items: center;
   padding: clamp(2rem, 4vw, 3rem);
-  background: rgba(255, 255, 255, 0.04);
+  background: #ffffff;
   border: 1px solid rgba(201, 162, 39, 0.35);
-  backdrop-filter: blur(8px);
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 22px 50px rgba(17, 17, 17, 0.07);
 }
 
 .stage-meta {
@@ -1004,28 +1021,30 @@ a {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--obsidian);
-  background: var(--gold-light);
-  padding: 0.32rem 0.75rem;
+  color: #fff;
+  background: var(--obsidian);
+  padding: 0.34rem 0.78rem;
 }
 
 .stage-duration {
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+  color: #8f6e10;
+  background: #fdf9ec;
+  border: 1px solid rgba(201, 162, 39, 0.4);
   padding: 0.28rem 0.75rem;
 }
 
 .process-stage-card h3 {
   font-family: var(--font-serif);
   font-size: clamp(1.9rem, 3.2vw, 2.55rem);
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 0.85rem;
-  color: #fff;
+  color: var(--obsidian);
 }
 
 .process-stage-card p {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--text-muted);
   font-size: 1rem;
   margin-bottom: 1.4rem;
 }
@@ -1039,10 +1058,11 @@ a {
 
 .deliverable-chip {
   font-size: 0.76rem;
+  font-weight: 500;
   padding: 0.42rem 0.85rem;
-  background: rgba(201, 162, 39, 0.12);
-  border: 1px solid rgba(201, 162, 39, 0.4);
-  color: var(--gold-light);
+  background: #f8f7f4;
+  border: 1px solid #e2ddd2;
+  color: var(--obsidian);
 }
 
 .stage-controls {
@@ -1057,32 +1077,125 @@ a {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: #fff;
+  color: var(--obsidian);
+  border: 1px solid rgba(17, 17, 17, 0.22);
   cursor: pointer;
   transition: var(--transition);
 }
 
 .stage-nav-btn:hover:not(:disabled) {
   border-color: var(--gold);
-  color: var(--gold-light);
+  background: #fdf9ec;
 }
 
 .stage-nav-btn.primary {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--obsidian);
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--gold-light);
 }
 
 .stage-nav-btn.primary:hover:not(:disabled) {
-  background: var(--gold-light);
+  background: var(--gold);
+  border-color: var(--gold);
   color: var(--obsidian);
 }
 
 .stage-nav-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* Progress Ring */
+.stage-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-left: 1px solid var(--border-light);
+  padding-left: 2rem;
+}
+
+.stage-progress-ring {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin-bottom: 1rem;
+}
+
+.stage-progress-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #ece8df;
+  stroke-width: 7;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 326.72;
+  stroke-dashoffset: 272;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-center strong {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  color: var(--obsidian);
+  line-height: 1;
+}
+
+.ring-center span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.stage-note {
+  font-size: 0.85rem !important;
+  font-style: italic;
+  color: var(--text-muted) !important;
+  margin-bottom: 0 !important;
+  max-width: 220px;
+}
+
+@media (max-width: 860px) {
+  .process-stage-card {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-visual {
+    border-left: none;
+    border-top: 1px solid var(--border-light);
+    padding-left: 0;
+    padding-top: 1.6rem;
+  }
+
+  .tracker-bar {
+    display: none;
+  }
+
+  .tracker-nodes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
 }
 
 /* Progress Ring */
