@@ -130,6 +130,29 @@ async function loadProjects() {
     </div>
   `).join('');
 
+  list.innerHTML = data.map(p => `
+  <div class="project-row">
+    <img src="${p.image_url}" alt="${p.title}" />
+    <div>
+      <h4>${p.title}</h4>
+      <div class="project-meta">${p.category.toUpperCase()} • ${p.location}${p.area ? ' • ' + p.area : ''}</div>
+      <select class="status-select proj-status-select" data-id="${p.id}" style="margin-top:6px;">
+        ${['Planning', 'In Progress', 'Completed', 'On Hold'].map(s =>
+          `<option value="${s}" ${p.status === s ? 'selected' : ''}>${s}</option>`
+        ).join('')}
+      </select>
+    </div>
+    <button class="btn btn-danger btn-sm delete-proj" data-id="${p.id}">Delete</button>
+  </div>
+`).join('');
+
+list.querySelectorAll('.proj-status-select').forEach(sel => {
+  sel.addEventListener('change', async () => {
+    await db.from('projects').update({ status: sel.value }).eq('id', sel.dataset.id);
+    loadProjects();
+  });
+});
+
   list.querySelectorAll('.delete-proj').forEach(btn => {
     btn.addEventListener('click', async () => {
       if (!confirm('Delete this project from the live portfolio?')) return;
@@ -177,6 +200,7 @@ document.getElementById('projectForm').addEventListener('submit', async (e) => {
       materials,
       quote: document.getElementById('projQuote').value.trim(),
       description: document.getElementById('projDesc').value.trim(),
+      status: document.getElementById('projStatusSelect').value,
       image_url: pubData.publicUrl
     });
 
