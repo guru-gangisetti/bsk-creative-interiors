@@ -162,6 +162,66 @@
     </div>
   </section>
 
+    <!-- Interactive Cost Estimator -->
+  <section class="section estimator" id="estimator">
+    <div class="container">
+      <div class="section-header light reveal">
+        <p class="eyebrow">Transparent Planning</p>
+        <h2 class="section-title">Interactive Interior Cost Estimator</h2>
+        <p class="section-desc light-desc">Get a quick ballpark range for your Hyderabad home or office in seconds.</p>
+      </div>
+
+      <div class="estimator-card reveal">
+        <div class="estimator-controls">
+          <div class="est-group">
+            <label>1. Property Type</label>
+            <div class="est-pills" id="estPropertyPills">
+              <button type="button" class="est-pill" data-type="2BHK" data-default-sqft="1200">2BHK</button>
+              <button type="button" class="est-pill active" data-type="3BHK" data-default-sqft="1850">3BHK</button>
+              <button type="button" class="est-pill" data-type="Villa" data-default-sqft="3200">Villa</button>
+              <button type="button" class="est-pill" data-type="Office" data-default-sqft="2200">Office</button>
+            </div>
+          </div>
+
+          <div class="est-group">
+            <label for="estSqft">2. Approximate Area: <strong id="estSqftVal">1,850</strong> sq. ft.</label>
+            <input type="range" id="estSqft" min="600" max="6000" step="50" value="1850" class="est-slider" />
+            <div class="est-range-labels">
+              <span>600 sq. ft.</span>
+              <span>6,000 sq. ft.</span>
+            </div>
+          </div>
+
+          <div class="est-group">
+            <label>3. Finish Tier</label>
+            <div class="est-tier-grid" id="estTierPills">
+              <button type="button" class="est-tier" data-tier="Essential" data-low="1200" data-high="1550">
+                <strong>Essential</strong>
+                <span>Laminates & core modular</span>
+              </button>
+              <button type="button" class="est-tier active" data-tier="Premium" data-low="1600" data-high="2200">
+                <strong>Premium</strong>
+                <span>Acrylic, PU & fluted glass</span>
+              </button>
+              <button type="button" class="est-tier" data-tier="Luxury" data-low="2300" data-high="3200">
+                <strong>Luxury</strong>
+                <span>Veneer, brass & turnkey</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="estimator-output">
+          <span class="est-out-label">Estimated Project Range</span>
+          <div class="est-out-price" id="estPriceRange">₹29.6L – ₹40.7L</div>
+          <p class="est-out-words" id="estPriceWords">About Twenty-Nine Lakh Sixty Thousand to Forty Lakh Seventy Thousand Rupees</p>
+          <p class="est-disclaimer">Approximate turnkey estimate excluding appliances and loose luxury decor; final quote follows an on-site measurement.</p>
+          <button type="button" class="btn btn-primary full-width" id="estApplyBtn">Book Consultation with This Estimate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Services -->
   <section class="section services" id="services">
     <div class="container">
@@ -325,65 +385,6 @@
     </div>
   </section>
 
-  <!-- Interactive Cost Estimator -->
-  <section class="section estimator" id="estimator">
-    <div class="container">
-      <div class="section-header light reveal">
-        <p class="eyebrow">Transparent Planning</p>
-        <h2 class="section-title">Interactive Interior Cost Estimator</h2>
-        <p class="section-desc light-desc">Get a quick ballpark range for your Hyderabad home or office in seconds.</p>
-      </div>
-
-      <div class="estimator-card reveal">
-        <div class="estimator-controls">
-          <div class="est-group">
-            <label>1. Property Type</label>
-            <div class="est-pills" id="estPropertyPills">
-              <button type="button" class="est-pill" data-type="2BHK" data-default-sqft="1200">2BHK</button>
-              <button type="button" class="est-pill active" data-type="3BHK" data-default-sqft="1850">3BHK</button>
-              <button type="button" class="est-pill" data-type="Villa" data-default-sqft="3200">Villa</button>
-              <button type="button" class="est-pill" data-type="Office" data-default-sqft="2200">Office</button>
-            </div>
-          </div>
-
-          <div class="est-group">
-            <label for="estSqft">2. Approximate Area: <strong id="estSqftVal">1,850</strong> sq. ft.</label>
-            <input type="range" id="estSqft" min="600" max="6000" step="50" value="1850" class="est-slider" />
-            <div class="est-range-labels">
-              <span>600 sq. ft.</span>
-              <span>6,000 sq. ft.</span>
-            </div>
-          </div>
-
-          <div class="est-group">
-            <label>3. Finish Tier</label>
-            <div class="est-tier-grid" id="estTierPills">
-              <button type="button" class="est-tier" data-tier="Essential" data-low="1200" data-high="1550">
-                <strong>Essential</strong>
-                <span>Laminates & core modular</span>
-              </button>
-              <button type="button" class="est-tier active" data-tier="Premium" data-low="1600" data-high="2200">
-                <strong>Premium</strong>
-                <span>Acrylic, PU & fluted glass</span>
-              </button>
-              <button type="button" class="est-tier" data-tier="Luxury" data-low="2300" data-high="3200">
-                <strong>Luxury</strong>
-                <span>Veneer, brass & turnkey</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="estimator-output">
-          <span class="est-out-label">Estimated Project Range</span>
-          <div class="est-out-price" id="estPriceRange">₹29.6L – ₹40.7L</div>
-          <p class="est-out-words" id="estPriceWords">About Twenty-Nine Lakh Sixty Thousand to Forty Lakh Seventy Thousand Rupees</p>
-          <p class="est-disclaimer">Approximate turnkey estimate excluding appliances and loose luxury decor; final quote follows an on-site measurement.</p>
-          <button type="button" class="btn btn-primary full-width" id="estApplyBtn">Book Consultation with This Estimate</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Design Process -->
   <section class="section process" id="process">
