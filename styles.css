@@ -915,13 +915,12 @@ a {
 .tracker-bar {
   position: absolute;
   top: 26px;
-  left: 5%;
-  right: 5%;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
   height: 3px;
-  background: rgba(17, 17, 17, 0.1);
+  background: rgba(17, 17, 17, 0.14);
   z-index: 1;
 }
-
 .tracker-fill {
   height: 100%;
   width: 0%;
@@ -1118,30 +1117,34 @@ a {
 
 .stage-progress-ring {
   position: relative;
-  width: 148px;
-  height: 148px;
-  margin-bottom: 1rem;
+  width: 152px;
+  height: 152px;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
 }
 
 .stage-progress-ring svg {
-  width: 100%;
-  height: 100%;
+  width: 152px;
+  height: 152px;
+  display: block;
   transform: rotate(-90deg);
+  overflow: visible;
 }
 
 .ring-bg {
   fill: none;
-  stroke: #ece8df;
-  stroke-width: 7;
+  stroke: #e6e1d6;
+  stroke-width: 8;
 }
 
 .ring-fill {
   fill: none;
   stroke: var(--gold);
-  stroke-width: 7;
+  stroke-width: 8;
   stroke-linecap: round;
-  stroke-dasharray: 326.72;
-  stroke-dashoffset: 272;
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 271.19; /* ~17% of 326.73 */
   transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1152,6 +1155,8 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  pointer-events: none;
 }
 
 .ring-center strong {
