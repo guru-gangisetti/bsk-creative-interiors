@@ -921,6 +921,7 @@ a {
   background: rgba(17, 17, 17, 0.14);
   z-index: 1;
 }
+
 .tracker-fill {
   height: 100%;
   width: 0%;
@@ -1005,6 +1006,7 @@ a {
   border: 1px solid rgba(201, 162, 39, 0.35);
   border-top: 4px solid var(--gold);
   box-shadow: 0 22px 50px rgba(17, 17, 17, 0.07);
+  overflow: visible;
 }
 
 .stage-meta {
@@ -1105,7 +1107,7 @@ a {
   cursor: not-allowed;
 }
 
-/* Progress Ring */
+/* Progress Ring — Bulletproof CSS Ring + Centered Label */
 .stage-visual {
   display: flex;
   flex-direction: column;
@@ -1113,55 +1115,49 @@ a {
   text-align: center;
   border-left: 1px solid var(--border-light);
   padding-left: 2rem;
+  overflow: visible;
 }
 
 .stage-progress-ring {
   position: relative;
-  width: 152px;
-  height: 152px;
+  width: 156px;
+  height: 156px;
   margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) 0% 17%, #ece8df 17% 100%);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+  transition: background 0.45s ease;
+}
+
+.stage-progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  z-index: 1;
 }
 
 .stage-progress-ring svg {
-  width: 152px;
-  height: 152px;
-  display: block;
-  transform: rotate(-90deg);
-  overflow: visible;
-}
-
-.ring-bg {
-  fill: none;
-  stroke: #e6e1d6;
-  stroke-width: 8;
-}
-
-.ring-fill {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-dasharray: 326.73;
-  stroke-dashoffset: 271.19; /* ~17% of 326.73 */
-  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  display: none;
 }
 
 .ring-center {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  pointer-events: none;
+  line-height: 1.1;
 }
 
 .ring-center strong {
   font-family: var(--font-serif);
-  font-size: 2.1rem;
+  font-size: 2.2rem;
   color: var(--obsidian);
   line-height: 1;
 }
@@ -1171,6 +1167,7 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--text-muted);
+  margin-top: 0.25rem;
 }
 
 .stage-note {
@@ -1179,120 +1176,6 @@ a {
   color: var(--text-muted) !important;
   margin-bottom: 0 !important;
   max-width: 220px;
-}
-
-@media (max-width: 860px) {
-  .process-stage-card {
-    grid-template-columns: 1fr;
-  }
-
-  .stage-visual {
-    border-left: none;
-    border-top: 1px solid var(--border-light);
-    padding-left: 0;
-    padding-top: 1.6rem;
-  }
-
-  .tracker-bar {
-    display: none;
-  }
-
-  .tracker-nodes {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-}
-
-/* Progress Ring */
-.stage-visual {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  padding-left: 2rem;
-}
-
-.stage-progress-ring {
-  position: relative;
-  width: 148px;
-  height: 148px;
-  margin-bottom: 1rem;
-}
-
-.stage-progress-ring svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.ring-bg {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.1);
-  stroke-width: 7;
-}
-
-.ring-fill {
-  fill: none;
-  stroke: var(--gold-light);
-  stroke-width: 7;
-  stroke-linecap: round;
-  stroke-dasharray: 326.72;
-  stroke-dashoffset: 272;
-  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ring-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.ring-center strong {
-  font-family: var(--font-serif);
-  font-size: 2.1rem;
-  color: var(--gold-light);
-  line-height: 1;
-}
-
-.ring-center span {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.stage-note {
-  font-size: 0.85rem !important;
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.68) !important;
-  margin-bottom: 0 !important;
-  max-width: 220px;
-}
-
-@media (max-width: 860px) {
-  .process-stage-card {
-    grid-template-columns: 1fr;
-  }
-
-  .stage-visual {
-    border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-left: 0;
-    padding-top: 1.6rem;
-  }
-
-  .tracker-bar {
-    display: none;
-  }
-
-  .tracker-nodes {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
 }
 
 /* Testimonials */
@@ -1750,6 +1633,28 @@ a {
   .experience-badge {
     right: 12px;
     bottom: 12px;
+  }
+}
+
+@media (max-width: 860px) {
+  .process-stage-card {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-visual {
+    border-left: none;
+    border-top: 1px solid var(--border-light);
+    padding-left: 0;
+    padding-top: 1.6rem;
+  }
+
+  .tracker-bar {
+    display: none;
+  }
+
+  .tracker-nodes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
   }
 }
 
